@@ -1,5 +1,5 @@
 <!--
- Copyright 2023 D2iQ, Inc. All rights reserved.
+ Copyright 2026 Nutanix. All rights reserved.
  SPDX-License-Identifier: Apache-2.0
  -->
 
@@ -25,6 +25,6 @@ kubectl betterwait --for=condition=established --timeout=1m crds/clusters.cluste
 docker run -it                                \
   -v $KUBECONFIG:/kubeconfig                  \
   --env KUBECONFIG=/kubeconfig                \
-  ghcr.io/d2iq-labs/kubectl-betterwait:v0.2.0 \
+  ghcr.io/nutanix-cloud-native/kubectl-betterwait:v1.35.0 \
   --for=condition=established --timeout=1m crds/clusters.cluster.x-k8s.io
 ```

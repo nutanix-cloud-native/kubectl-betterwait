@@ -1,4 +1,4 @@
-# Copyright 2024 D2iQ, Inc. All rights reserved.
+# Copyright 2026 Nutanix. All rights reserved.
 # SPDX-License-Identifier: Apache-2.0
 
 run:
@@ -58,8 +58,8 @@ linters-settings:
     sections:
       - Standard
       - Default
-      - Prefix(github.com/d2iq-labs)
-      - Prefix(github.com/d2iq-labs/capi-runtime-extensions)
+      - Prefix(github.com/nutanix-cloud-native)
+      - Prefix(github.com/nutanix-cloud-native/capi-runtime-extensions)
   gocritic:
     enabled-tags:
       - diagnostic
