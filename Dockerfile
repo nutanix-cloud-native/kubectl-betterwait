@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1.4
 
-# Copyright 2024 D2iQ, Inc. All rights reserved.
+# Copyright 2026 Nutanix. All rights reserved.
 # SPDX-License-Identifier: Apache-2.0
 
 ARG KUBECTL_VERSION
