@@ -40,16 +40,14 @@ func main() {
 		// kubectl wait will error if the objects don't exist https://github.com/kubernetes/kubectl/issues/1516
 		// first wait for objects to actually exist
 		if err := waitForObjectsToExist(args...); err != nil {
-			//nolint:stylecheck //want a linebreak
-			fmt.Fprint(os.Stderr, fmt.Errorf("%v\n", err))
+			fmt.Fprintf(os.Stderr, "%v\n", err)
 			os.Exit(1)
 		}
 	}
 
 	// wait for the condition only after the objects exist
 	if err := waitForCondition(args...); err != nil {
-		//nolint:stylecheck //want a linebreak
-		fmt.Fprint(os.Stderr, fmt.Errorf("%v\n", err))
+		fmt.Fprintf(os.Stderr, "%v\n", err)
 		os.Exit(1)
 	}
 }

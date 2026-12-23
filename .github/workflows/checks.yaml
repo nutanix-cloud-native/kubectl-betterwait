@@ -78,19 +78,16 @@ jobs:
           restore-keys: |
             ${{ runner.os }}-go-
 
-      - name: Export golang and golangci-lint versions
-        id: versions
-        run: |
-          echo "golangci-lint=$(devbox run -- golangci-lint version --format short)" >>"${GITHUB_OUTPUT}"
-          echo "golang=$(devbox run -- go version | grep -o "[[:digit:]]\+.[[:digit:]]\+\(.[[:digit:]]\+\)\?")" >>"${GITHUB_OUTPUT}"
+      - name: Set up Go
+        uses: actions/setup-go@v6
+        with:
+          go-version-file: go.mod
 
       - name: golangci-lint
-        uses: reviewdog/action-golangci-lint@v2
+        uses: golangci/golangci-lint-action@v8
         with:
-          fail_on_error: true
-          reporter: github-pr-review
-          golangci_lint_version: v${{ steps.versions.outputs.golangci-lint }}
-          go_version: v${{ steps.versions.outputs.golang }}
+          version: v2.16.0
+          only-new-issues: true
 
   lint-gha:
     runs-on: ubuntu-22.04
