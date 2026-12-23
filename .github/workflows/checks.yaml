@@ -28,7 +28,7 @@ jobs:
         shell: bash
     steps:
       - name: Check out code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Install devbox
         uses: jetpack-io/devbox-install-action@v0.7.0
@@ -36,7 +36,7 @@ jobs:
           enable-cache: true
 
       - name: Go cache
-        uses: actions/cache@v3
+        uses: actions/cache@v6
         with:
           path: |
             ~/.cache/go-build
@@ -61,7 +61,7 @@ jobs:
         shell: bash
     steps:
       - name: Check out code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Install devbox
         uses: jetpack-io/devbox-install-action@v0.7.0
@@ -69,7 +69,7 @@ jobs:
           enable-cache: true
 
       - name: Go cache
-        uses: actions/cache@v3
+        uses: actions/cache@v6
         with:
           path: |
             ~/.cache/go-build
@@ -78,30 +78,27 @@ jobs:
           restore-keys: |
             ${{ runner.os }}-go-
 
-      - name: Export golang and golangci-lint versions
-        id: versions
-        run: |
-          echo "golangci-lint=$(devbox run -- golangci-lint version --format short)" >>"${GITHUB_OUTPUT}"
-          echo "golang=$(devbox run -- go version | grep -o "[[:digit:]]\+.[[:digit:]]\+\(.[[:digit:]]\+\)\?")" >>"${GITHUB_OUTPUT}"
+      - name: Set up Go
+        uses: actions/setup-go@v6
+        with:
+          go-version-file: go.mod
 
       - name: golangci-lint
-        uses: reviewdog/action-golangci-lint@v2
+        uses: golangci/golangci-lint-action@v10.0.0
         with:
-          fail_on_error: true
-          reporter: github-pr-review
-          golangci_lint_version: v${{ steps.versions.outputs.golangci-lint }}
-          go_version: v${{ steps.versions.outputs.golang }}
+          version: v2.16.0
+          only-new-issues: true
 
   lint-gha:
     runs-on: ubuntu-22.04
     steps:
       - name: Check out code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: actionlint
         uses: reviewdog/action-actionlint@v1
         with:
-          fail_on_error: true
+          fail_level: error
           reporter: github-pr-review
 
   pre-commit:
@@ -111,7 +108,7 @@ jobs:
         shell: bash
     steps:
       - name: Check out code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           ref: ${{ github.event.pull_request.head.sha }}
 
@@ -121,7 +118,7 @@ jobs:
           enable-cache: true
 
       - name: Go cache
-        uses: actions/cache@v3
+        uses: actions/cache@v6
         with:
           path: |
             ~/.cache/go-build
@@ -131,7 +128,7 @@ jobs:
             ${{ runner.os }}-go-
 
       - name: Set up pre-commit cache
-        uses: actions/cache@v3
+        uses: actions/cache@v6
         with:
           path: ~/.cache/pre-commit
           key: pre-commit-3|${{ env.pythonLocation }}|${{ hashFiles('.pre-commit-config.yaml') }}
